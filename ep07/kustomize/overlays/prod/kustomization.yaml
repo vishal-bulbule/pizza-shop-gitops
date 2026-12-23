@@ -1,0 +1,8 @@
+resources:
+  - ../../base
+images:
+  - name: ghcr.io/vishal-bulbule/pizza-shop-app/storefront-ui
+    newTag: "2.0.0"
+replicas:
+  - name: storefront-ui
+    count: 3
