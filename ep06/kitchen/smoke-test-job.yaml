@@ -1,0 +1,25 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: smoke-test
+  annotations:
+    argocd.argoproj.io/hook: PostSync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: smoke-test
+          image: postgres:17-alpine
+          command:
+            - psql
+            - -h
+            - postgres
+            - -U
+            - postgres
+            - -d
+            - pizza
+            - -c
+            - "SELECT count(*) FROM loyalty_points"
