@@ -1,6 +1,0 @@
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: promo-banner
-data:
-  message: "Weekend offer: 2 Margheritas for the price of 1"
