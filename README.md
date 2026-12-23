@@ -6,5 +6,6 @@ Kubernetes manifests for the TechTrapture Pizza Shop. A GitOps agent (Argo CD) r
 |---|---|---|
 | `ep01/manifests/` | What is GitOps | `storefront-ui` Deployment (2 replicas) and Service, default namespace. `ep01/setup.sh` installs the agent and applies `ep01/application.yaml` |
 | `ep02/storefront/` | What is Argo CD | the same `storefront-ui`, deployed by an Argo CD Application into namespace `pizza` |
+| `ep03/storefront/` | Argo CD vs Flux | the same storefront for both tools, namespace in Git |
 
 To change what runs, change a file here and commit. Do not edit the cluster by hand: the agent puts it back.
