@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: storefront-ui
+  labels:
+    app: storefront-ui
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: storefront-ui
+  template:
+    metadata:
+      labels:
+        app: storefront-ui
+    spec:
+      containers:
+        - name: storefront-ui
+          image: ghcr.io/vishal-bulbule/pizza-shop-app/storefront-ui:1.0.0
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              memory: 64Mi
