@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: shop-hours
+data:
+  open: "11:00"
+  close: "23:00"
