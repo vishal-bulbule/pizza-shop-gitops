@@ -1,0 +1,32 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: pizza-envs
+  namespace: argocd
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+    - git:
+        repoURL: https://github.com/vishal-bulbule/pizza-shop-gitops.git
+        revision: main
+        directories:
+          - path: ep09/envs/*
+  template:
+    metadata:
+      name: 'pizza-{{.path.basename}}'
+    spec:
+      project: default
+      source:
+        repoURL: https://github.com/vishal-bulbule/pizza-shop-gitops.git
+        targetRevision: main
+        path: '{{.path.path}}'
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: 'pizza-{{.path.basename}}'
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true
