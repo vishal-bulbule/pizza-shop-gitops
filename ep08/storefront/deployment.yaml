@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: storefront-ui
-          image: ghcr.io/vishal-bulbule/pizza-shop-app/storefront-ui:2.0.0
+          image: ghcr.io/vishal-bulbule/pizza-shop-app/storefront-ui:3.0.0
           ports:
             - containerPort: 8080
           resources:
