@@ -2,6 +2,34 @@
 
 Kubernetes manifests for the TechTrapture Pizza Shop. A GitOps agent (Argo CD) reads this repo and keeps the cluster equal to it.
 
+## Fork this repo (do this first)
+
+The videos push changes to Git, so you need a copy you can write to. My repo is read-only for you: a push to it fails with 403.
+
+1. Click **Fork** (top right on GitHub) and fork this repo to your own account.
+2. Clone **your** fork:
+   ```bash
+   git clone https://github.com/YOUR_GITHUB_USER/pizza-shop-gitops.git
+   cd pizza-shop-gitops
+   ```
+3. Replace my repo URL with yours wherever you see it:
+   - `repoURL:` in the `application.yaml` files (`ep01/`, `ep05/`, `ep09/apps/`, `ep09/appset/`), then commit and push;
+   - `--repo` in every `argocd app create` / `argocd app set` command, and the repository URL in the Argo CD UI form.
+
+   One command does the files (macOS: use `sed -i ''`):
+   ```bash
+   grep -rl 'github.com/vishal-bulbule/pizza-shop-gitops.git' . | xargs sed -i 's#github.com/vishal-bulbule/pizza-shop-gitops.git#github.com/YOUR_GITHUB_USER/pizza-shop-gitops.git#g'
+   ```
+   Leave `ep08/self-overwrite/application.yaml` alone: its `-typo` URL is wrong on purpose.
+4. Pushing needs you signed in to GitHub: the browser for web edits, a personal access token or SSH key for `git push`.
+   Ep 9 also uses the GitHub CLI: run `gh auth login`, and create the ruleset on your fork (rulesets need admin rights on the repo).
+
+To open the Pizza Shop in a browser, run `kubectl proxy` and go to
+`http://localhost:8001/api/v1/namespaces/NAMESPACE/services/storefront-ui:80/proxy/`
+(`NAMESPACE` is `default` in Ep 1, `pizza-dev` / `pizza-prod` in Ep 7 and Ep 9, `pizza` in the others).
+
+Ep 4's private-repo step uses a small password-protected Git server on my laptop as a stand-in for a company's private repo. On yours, use a private GitHub repo with a read-only fine-grained token as the password.
+
 | Folder | Used in | What it deploys |
 |---|---|---|
 | `ep01/manifests/` | What is GitOps | `storefront-ui` Deployment (2 replicas) and Service, default namespace. `ep01/setup.sh` installs the agent and applies `ep01/application.yaml` |
