@@ -1,0 +1,10 @@
+[
+  { "id": "margherita", "name": "Margherita", "desc": "Tomato, fresh mozzarella, basil", "price": 299, "veg": true, "tag": "Bestseller" },
+  { "id": "farmhouse", "name": "Farmhouse", "desc": "Peppers, onion, mushroom, sweet corn", "price": 349, "veg": true },
+  { "id": "veggie-supreme", "name": "Veggie Supreme", "desc": "Olives, jalapeño, red onion, tomato", "price": 379, "veg": true },
+  { "id": "four-cheese", "name": "Four Cheese", "desc": "Mozzarella, gorgonzola, parmesan, cheddar", "price": 429, "veg": true },
+  { "id": "mushroom-truffle", "name": "Mushroom & Thyme", "desc": "Roasted mushrooms, thyme, garlic oil", "price": 399, "veg": true },
+  { "id": "pepperoni", "name": "Pepperoni", "desc": "Pepperoni, mozzarella, oregano", "price": 449, "veg": false, "tag": "Bestseller" },
+  { "id": "chicken-tikka", "name": "Chicken Tikka", "desc": "Tandoori chicken, onion, green chilli", "price": 469, "veg": false },
+  { "id": "garlic-bread", "name": "Cheesy Garlic Bread", "desc": "Garlic butter, mozzarella, herbs", "price": 179, "veg": true }
+]

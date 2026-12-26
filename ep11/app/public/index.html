@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TechTrapture Pizza Shop</title>
+  <link rel="icon" type="image/png" href="img/logo-mark.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="demo-banner" role="note">Demo app by TechTrapture for Argo CD tutorials. Not a real shop: no orders, no payments.</div>
+  <div class="env-ribbon" id="env-ribbon">Pilot Store · Pune</div>
+
+  <header class="topbar">
+    <div class="brand">
+      <img src="img/logo-mark.png" alt="" class="brand-mark">
+      <div>
+        <div class="brand-name">TechTrapture <span>Pizza Shop</span></div>
+        <div class="brand-sub">Wood-fired · Baner, Pune</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="#menu" class="active">Menu</a>
+      <a href="#how">How we cook</a>
+      <a href="#stores">Stores</a>
+    </nav>
+    <div class="topbar-right">
+      <div class="runtime" title="Which copy of the app served this page">
+        <div class="runtime-row"><span class="dot"></span><span class="runtime-label">Version</span><strong id="rt-version">…</strong></div>
+        <div class="runtime-row"><span class="runtime-label">Pod</span><strong id="rt-pod">…</strong></div>
+      </div>
+      <button class="cart-btn" id="cart-open">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 10.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="1.5" fill="currentColor"/><circle cx="17" cy="20" r="1.5" fill="currentColor"/></svg>
+        Cart <span class="badge" id="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <img src="img/hero-classic.jpg" alt="" class="hero-img">
+    <div class="hero-shade"></div>
+    <div class="hero-content">
+      <div class="release-pill" id="release-pill">Release 1.0 · Classic</div>
+      <h1>Wood-fired pizza,<br>at your door in 20 minutes.</h1>
+      <p>Hand-stretched dough, San Marzano tomatoes and fresh mozzarella. Order online and track it from our oven to your door.</p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn btn-primary">Order now</a>
+        <a href="#how" class="btn btn-ghost">How we cook</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>4.8</strong><span>Average rating</span></div>
+        <div><strong>22 min</strong><span>Average delivery</span></div>
+        <div><strong>12</strong><span>Stores</span></div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section id="menu" class="section">
+      <div class="section-head">
+        <div>
+          <h2>Today's menu</h2>
+          <p class="muted">Every pizza is made from the same recipe card, in every store.</p>
+        </div>
+        <div class="filters" id="filters">
+          <button data-filter="all" class="chip active">All</button>
+          <button data-filter="veg" class="chip">Veg</button>
+          <button data-filter="nonveg" class="chip">Non-veg</button>
+        </div>
+      </div>
+      <div class="menu-grid" id="menu-grid"></div>
+    </section>
+
+    <section id="how" class="section how">
+      <h2>How we cook</h2>
+      <div class="steps">
+        <div class="step"><div class="step-no">1</div><h3>Order received</h3><p>Your order lands on the kitchen screen in seconds.</p></div>
+        <div class="step"><div class="step-no">2</div><h3>Made from the card</h3><p>Cooks follow the recipe card exactly. No guesswork.</p></div>
+        <div class="step"><div class="step-no">3</div><h3>Into the oven</h3><p>90 seconds at 450 °C in a wood-fired oven.</p></div>
+        <div class="step"><div class="step-no">4</div><h3>Out for delivery</h3><p>Boxed, sealed and on its way, tracked live.</p></div>
+      </div>
+    </section>
+
+    <section id="stores" class="section stores">
+      <h2>Our stores</h2>
+      <div class="store-list">
+        <div class="store"><h3>Baner, Pune</h3><p class="muted">11:00 to 23:30</p><span class="status open">Open now</span></div>
+        <div class="store"><h3>Koregaon Park, Pune</h3><p class="muted">11:00 to 00:30</p><span class="status open">Open now</span></div>
+        <div class="store"><h3>Hinjewadi, Pune</h3><p class="muted">12:00 to 23:00</p><span class="status busy">Busy · 35 min</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>© TechTrapture Pizza Shop · demo application</div>
+    <div class="muted" id="footer-runtime"></div>
+  </footer>
+
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <h3>Your order</h3>
+      <button class="icon-btn" id="cart-close" aria-label="Close">×</button>
+    </div>
+    <div class="drawer-body" id="cart-items"></div>
+    <div class="drawer-foot">
+      <div class="total-row"><span>Total</span><strong id="cart-total">₹0</strong></div>
+      <button class="btn btn-primary btn-block" id="place-order">Place order</button>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <div class="toast" id="toast"></div>
+
+  <div class="demo-watermark" aria-hidden="true">DEMO APP · TechTrapture</div>
+
+  <script src="app.js"></script>
+</body>
+</html>
