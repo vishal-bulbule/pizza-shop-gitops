@@ -1,0 +1,51 @@
+name: Pizza Shop CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "ep11/app/**"
+      - ".github/workflows/ep11-pizza-ci.yaml"
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: ep11-pizza-ci
+
+env:
+  IMAGE: us-central1-docker.pkg.dev/tt-labs-02/pizza-shop/storefront-ui
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Test the menu
+        run: node --test ep11/app/tests/menu.test.js
+
+      - name: Sign in to Google Cloud
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: projects/109722548550/locations/global/workloadIdentityPools/pizza-github/providers/github-actions
+          service_account: pizza-ci@tt-labs-02.iam.gserviceaccount.com
+      - uses: google-github-actions/setup-gcloud@v3
+
+      - name: Build and push the image
+        run: |
+          TAG=${GITHUB_SHA::7}
+          gcloud auth configure-docker us-central1-docker.pkg.dev --quiet
+          docker build --build-arg APP_VERSION=$TAG -t $IMAGE:$TAG ep11/app
+          docker push $IMAGE:$TAG
+
+      - name: Write the new tag in Git
+        run: |
+          TAG=${GITHUB_SHA::7}
+          sed -i "s|image: .*|image: $IMAGE:$TAG|" ep11/deploy/deployment.yaml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "pizza: run image $TAG"
+          git pull --rebase
+          git push
