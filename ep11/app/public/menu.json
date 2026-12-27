@@ -1,5 +1,4 @@
 [
-  { "id": "paneer-tikka", "name": "Paneer Tikka Pizza", "desc": "Tandoori paneer, green capsicum, mint chutney", "price": 399, "veg": true, "tag": "New", "featured": true },
   { "id": "margherita", "name": "Margherita", "desc": "Tomato, fresh mozzarella, basil", "price": 299, "veg": true, "tag": "Bestseller" },
   { "id": "farmhouse", "name": "Farmhouse", "desc": "Peppers, onion, mushroom, sweet corn", "price": 349, "veg": true },
   { "id": "veggie-supreme", "name": "Veggie Supreme", "desc": "Olives, jalapeño, red onion, tomato", "price": 379, "veg": true },
