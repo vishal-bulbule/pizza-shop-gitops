@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: storefront-ui
-          image: us-central1-docker.pkg.dev/tt-labs-02/pizza-shop/storefront-ui:3883f5b
+          image: us-central1-docker.pkg.dev/tt-labs-02/pizza-shop/storefront-ui:0aba31f
           ports:
             - containerPort: 8080
           resources:
