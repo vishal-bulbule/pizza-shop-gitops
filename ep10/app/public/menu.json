@@ -1,6 +1,6 @@
 [
   { "id": "margherita", "name": "Margherita", "desc": "Tomato, fresh mozzarella, basil", "price": 299, "veg": true, "tag": "Bestseller" },
-  { "id": "paneer-tikka", "name": "Paneer Tikka", "desc": "Paneer, onion, capsicum, mint", "price": 399, "veg": true, "tag": "New" },
+  { "id": "paneer-tikka", "name": "Paneer Tikka", "desc": "Paneer, onion, capsicum, mint", "price": 429, "veg": true, "tag": "New" },
   { "id": "farmhouse", "name": "Farmhouse", "desc": "Peppers, onion, mushroom, sweet corn", "price": 349, "veg": true },
   { "id": "veggie-supreme", "name": "Veggie Supreme", "desc": "Olives, jalapeño, red onion, tomato", "price": 379, "veg": true },
   { "id": "four-cheese", "name": "Four Cheese", "desc": "Mozzarella, gorgonzola, parmesan, cheddar", "price": 429, "veg": true },
