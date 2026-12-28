@@ -4,6 +4,7 @@ metadata:
   name: storefront-ui
 spec:
   replicas: 2
+  minReadySeconds: 60
   selector:
     matchLabels:
       app: storefront-ui
@@ -25,3 +26,7 @@ spec:
             httpGet:
               path: /healthz
               port: 8080
+          lifecycle:
+            preStop:
+              sleep:
+                seconds: 30
