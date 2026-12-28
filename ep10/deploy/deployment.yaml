@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: storefront-ui
-          image: 992382576275.dkr.ecr.us-east-1.amazonaws.com/pizza-shop/storefront-ui:da0e7e5
+          image: 992382576275.dkr.ecr.us-east-1.amazonaws.com/pizza-shop/storefront-ui:5325723
           ports:
             - containerPort: 8080
           resources:
