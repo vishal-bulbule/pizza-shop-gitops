@@ -6,6 +6,5 @@
   { "id": "mushroom-truffle", "name": "Mushroom & Thyme", "desc": "Roasted mushrooms, thyme, garlic oil", "price": 399, "veg": true },
   { "id": "pepperoni", "name": "Pepperoni", "desc": "Pepperoni, mozzarella, oregano", "price": 449, "veg": false, "tag": "Bestseller" },
   { "id": "chicken-tikka", "name": "Chicken Tikka", "desc": "Tandoori chicken, onion, green chilli", "price": 469, "veg": false },
-  { "id": "paneer-tikka", "name": "Paneer Tikka", "desc": "Tandoori paneer, onion, capsicum", "price": 429, "veg": true, "tag": "New" },
   { "id": "garlic-bread", "name": "Cheesy Garlic Bread", "desc": "Garlic butter, mozzarella, herbs", "price": 179, "veg": true }
 ]
