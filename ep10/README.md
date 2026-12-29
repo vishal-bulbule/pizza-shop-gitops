@@ -47,6 +47,8 @@ Older repos send only names, unless they were renamed, transferred or switched o
 repo:OWNER/REPO:ref:refs/heads/main
 ```
 
+The IAM form "Web identity" writes the line with names only, and it may write it twice. Replace both with the one line you need.
+
 To see what yours sends, open CloudTrail > Event history, filter by event name `AssumeRoleWithWebIdentity`, and read `userName`.
 
 ## Files you create
@@ -54,9 +56,33 @@ To see what yours sends, open CloudTrail > Event history, filter by event name `
 | Create | Compare with |
 |---|---|
 | `ep10/deploy/deployment.yaml`, `ep10/deploy/service.yaml` | `finished/deploy/` |
-| `ep10/argocd/application.yaml` | `finished/argocd/` |
 | `.github/workflows/ep10-pizza-ci.yaml` | `finished/workflows/` |
 | the policies of the role `pizza-ci`, in the IAM console | `finished/iam/` |
+| the Application `pizza-shop`, in the Argo CD page (**+ New App**) | `finished/argocd/application.yaml`, the same fields as a file |
+
+Create the workflow last. The commit that adds it starts the first run.
+
+The form is good for learning, but then the Application is not in Git. For a team, keep the file and run `kubectl apply -f ep10/finished/argocd/application.yaml`.
+
+## A release without a gap
+
+Five lines in `deployment.yaml` keep the shop open while a new version starts:
+
+```yaml
+spec:
+  minReadySeconds: 60        # a new pod must be ready for 60 seconds before an old one may go
+...
+          lifecycle:
+            preStop:
+              sleep:
+                seconds: 30  # an old pod waits 30 seconds before it stops
+```
+
+The load balancer needs time to accept a new pod, and time to stop sending visitors to an old one. Without these lines, both old pods can be gone before the load balancer has accepted the new ones, and visitors see errors for a few seconds.
+
+The 30 seconds count inside the time Kubernetes gives a pod to stop, which is also 30 seconds by default. That is fine for these static pages. If your app needs time to finish its requests, set a higher `terminationGracePeriodSeconds`.
+
+The price: a release takes minutes instead of seconds, and for that time visitors can get the old or the new page.
 
 ## Install Argo CD
 
@@ -68,12 +94,24 @@ kubectl apply -n argocd --server-side --force-conflicts -f https://raw.githubuse
 
 ## Clean up
 
-Remove the workflow first, so it cannot run against a role that is gone.
+By hand, in this order:
+
+1. GitHub: delete the workflow first, so it cannot run against a role that is gone. Then the folder `ep10/deploy` and your test branch.
+2. Argo CD: delete `pizza-shop` with **Foreground**. Wait until EC2 > Load Balancers is empty.
+3. EKS: delete the cluster `pizza-cluster`. Its machine goes with it.
+4. ECR: delete the repository `pizza-shop/storefront-ui`.
+5. VPC: delete the NAT gateway and wait for **Deleted**. Then release its Elastic IP. Then delete the VPC `pizza-vpc`.
+6. IAM: delete the role `pizza-ci`. Delete `AmazonEKSAutoClusterRole`, `AmazonEKSAutoNodeRole` and the GitHub provider only if nothing else uses them.
+
+Then check. This deletes nothing, it only looks:
 
 ```bash
-git pull
-git rm -r .github/workflows/ep10-pizza-ci.yaml ep10/deploy ep10/argocd
-git commit -m "pizza: clean up" && git push
+bash ep10/cleanup.sh
+```
+
+Or let the script do steps 2 to 6, after you have done step 1:
+
+```bash
 bash ep10/cleanup.sh --delete
 ```
 
